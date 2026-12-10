@@ -8,7 +8,1162 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-alt: #eef2f7;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #1e3a5f;
+  --primary-hover: #152b47;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --warm: #b45309;
+  --warm-soft: #fef3c7;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.11);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Be Vietnam Pro', 'Segoe UI', 'Roboto', 'Noto Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.container {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+/* TOPBAR */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(246, 248, 251, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
+}
+
+.brand-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: 999px;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.nav a:hover {
+  background: var(--surface);
+  color: var(--primary);
+}
+
+/* HERO */
+.hero {
+  padding: 56px 0 64px;
+  background: radial-gradient(circle at 82% 18%, rgba(37, 99, 235, 0.08), transparent 44%),
+              radial-gradient(circle at 12% 80%, rgba(30, 58, 95, 0.06), transparent 40%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  margin: 0 0 16px;
+  font-size: clamp(32px, 4.4vw, 48px);
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.hero h1 .accent {
+  color: var(--primary);
+}
+
+.hero-lead {
+  margin: 0 0 28px;
+  font-size: 16.5px;
+  color: var(--ink-2);
+  max-width: 540px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(30, 58, 95, 0.22);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-alt);
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 13px;
+  border-radius: 9px;
+}
+
+.btn-full {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.stat-val {
+  display: block;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.stat-lbl {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* PHONE MOCKUP */
+.phone-shell {
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  border-radius: 30px;
+  padding: 16px 16px 20px;
+  box-shadow: var(--shadow-lg);
+  border: 5px solid #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.phone-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #cbd5e1;
+  font-size: 11.5px;
+  padding: 0 6px 6px;
+}
+
+.phone-notch {
+  width: 72px;
+  height: 16px;
+  background: #020617;
+  border-radius: 999px;
+}
+
+.notif-card {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 16px;
+  padding: 13px 15px;
+  box-shadow: 0 4px 14px rgba(2, 6, 23, 0.22);
+}
+
+.notif-system {
+  border-left: 4px solid #d97706;
+}
+
+.notif-msg {
+  border-left: 4px solid #2563eb;
+}
+
+.notif-note {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+}
+
+.notif-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.notif-app {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+}
+
+.notif-time {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.notif-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.notif-body {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+/* SECTIONS */
+.section {
+  padding: 68px 0;
+}
+
+.section-alt {
+  background: #eef3f9;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-head {
+  max-width: 680px;
+  margin-bottom: 34px;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.section-head h2 {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15.5px;
+}
+
+.subsection-head {
+  margin: 42px 0 18px;
+}
+
+.subsection-head h3 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.muted {
+  color: var(--muted);
+  margin: 0;
+  font-size: 14px;
+}
+
+/* CARDS & BENTO */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.avatar-monogram {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--primary);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.profile-header h3 {
+  margin: 0 0 2px;
+  font-size: 19px;
+}
+
+.trait-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+
+.card-title {
+  margin: 0 0 14px;
+  font-size: 17px;
+}
+
+.schedule-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.schedule-row {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.schedule-day {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.callout-mini {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--primary);
+  font-size: 13.5px;
+}
+
+/* STAGES */
+.stages-box {
+  display: grid;
+  gap: 20px;
+}
+
+.stages-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.stages-top h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.stage-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stage-pill {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-2);
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.stage-pill.active,
+.stage-pill:hover {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.stage-detail {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.stage-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.stage-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.stage-tag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.stage-quote {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--primary);
+  background: var(--surface);
+  border-radius: 0 10px 10px 0;
+  font-size: 14px;
+  color: var(--ink);
+  font-style: italic;
+}
+
+/* NPCS */
+.npc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.npc-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.npc-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.npc-card h4 {
+  margin: 0 0 2px;
+  font-size: 15.5px;
+}
+
+.npc-role {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.npc-desc {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  margin: 0;
+}
+
+/* CLAUSES */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.filter-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.clauses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.clause-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.clause-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.clause-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.clause-group {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.clause-card h3 {
+  margin: 0;
+  font-size: 15.5px;
+}
+
+.clause-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+/* LIVE PREVIEW AI STUDIO */
+.preview-shell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.preview-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.pv-tab,
+.pr-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  padding: 8px 14px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pv-tab.active,
+.pr-tab.active {
+  background: var(--surface);
+  color: var(--primary);
+  border-color: var(--border);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.preview-stage {
+  padding: 28px 20px;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+/* Inner AI Studio preview components */
+.pv-toast,
+.pv-phone,
+.pv-contract {
+  width: 100%;
+  max-width: 500px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.pv-toast {
+  border-left: 4px solid #1e3a5f;
+  padding: 14px 16px;
+}
+
+.pv-toast-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #1e3a5f;
+  margin-bottom: 8px;
+}
+
+.pv-pill {
+  background: #eff6ff;
+  color: #2563eb;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.pv-pill-warm {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.pv-toast-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.pv-toast-body {
+  font-size: 13.5px;
+  color: #334155;
+  margin: 0 0 10px;
+}
+
+.pv-toast-meta {
+  font-size: 12px;
+  color: #64748b;
+  padding-top: 8px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.pv-phone-bar {
+  background: #1e3a5f;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  font-size: 12px;
+}
+
+.pv-phone-contact {
+  font-weight: 700;
+}
+
+.pv-chat-list {
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.pv-msg {
+  background: #f1f5f9;
+  border-radius: 14px 14px 14px 4px;
+  padding: 10px 13px;
+  max-width: 90%;
+}
+
+.pv-msg-text {
+  font-size: 13.5px;
+  color: #0f172a;
+}
+
+.pv-msg-time {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.pv-note-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 11px 13px;
+  margin-top: 4px;
+}
+
+.pv-note-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #b45309;
+  margin-bottom: 4px;
+}
+
+.pv-note-text {
+  font-size: 13px;
+  color: #78350f;
+}
+
+.pv-contract {
+  padding: 16px;
+}
+
+.pv-contract-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 12px;
+}
+
+.pv-contract-eyebrow {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.04em;
+}
+
+.pv-contract-title {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.pv-clause-row {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  margin-bottom: 8px;
+}
+
+.pv-clause-row.pv-broken {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+}
+
+.pv-clause-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.pv-strike {
+  text-decoration: line-through;
+  color: #64748b;
+}
+
+.pv-badge-warm {
+  background: #fef3c7;
+  color: #b45309;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pv-badge-slate {
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pv-clause-excuse {
+  font-size: 12.5px;
+  color: #92400e;
+  margin-top: 6px;
+}
+
+/* COMMANDS */
+.commands-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cmd-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.cmd-code {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 9px;
+  border-radius: 7px;
+  margin-bottom: 8px;
+}
+
+.cmd-card h4 {
+  margin: 0 0 4px;
+  font-size: 14.5px;
+}
+
+.cmd-card p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* BUILDER */
+.builder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.form-card {
+  display: grid;
+  gap: 13px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1.5fr 0.7fr;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 5px;
+}
+
+.field span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--bg);
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.output-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.output-head h3 {
+  margin: 0;
+  font-size: 16.5px;
+}
+
+.code-box {
+  margin: 0;
+  padding: 14px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+.code-box-tall {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.setup-box {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.setup-box h4 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.setup-steps {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.setup-steps code {
+  background: var(--surface-alt);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 12.5px;
+}
+
+/* PROMPT CARD */
+.prompt-card {
+  display: grid;
+  gap: 14px;
+}
+
+.prompt-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.prompt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: var(--bg);
+  padding: 5px;
+  border-radius: 11px;
+}
+
+/* FOOTER */
+.footer {
+  padding: 28px 0 42px;
+  border-top: 1px solid var(--border);
+  font-size: 13.5px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 960px) {
+  .hero-grid,
+  .bento-grid,
+  .builder-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .npc-grid,
+  .commands-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .clauses-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 0;
+  }
+
+  .npc-grid,
+  .commands-grid,
+  .clauses-grid,
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 36px 0 44px;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+}
+
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -122,9 +1277,10 @@
               </div>
             </div>
             <ul class="trait-list">
-              <li><strong>Ngoại hình:</strong> Cao 1m83, kính gọng titan mảnh, sơ mi cài đủ khuy cổ tay, đồng hồ cơ tối giản, túi áo luôn kẹp bút mực xanh đen và sổ tay kẻ ô.</li>
-              <li><strong>Vi biểu cảm:</strong> Dùng đốt ngón tay giữa đẩy sống kính khi suy nghĩ hoặc đang bối rối; vành tai ửng đỏ rất nhẹ khi bị vợ thả thính bất ngờ nhưng mặt vẫn lạnh tanh.</li>
-              <li><strong>Cách chiều vợ:</strong> Lập bảng ghi nhớ món dị ứng, độ ngọt trà sữa, nhiệt độ điều hòa; sẵn sàng xử lý gọn họ hàng hay đồng nghiệp bắt nạt vợ trong 3 câu bằng giọng đều không lên tông.</li>
+              <li><strong>Ngoại hình &amp; Dấu ấn:</strong> Cao 1m83, nặng 71kg, cận 3.25 độ (tháo kính hay nheo mắt nên trông càng lạnh), sơ mi cài đủ khuy cổ tay, mu bàn tay trái có vết sẹo mờ từ ống nghiệm cũ, mùi xà phòng sạch pha mực xanh đen và trà Ô Long nhạt.</li>
+              <li><strong>Cội nguồn tính cách:</strong> Bố mẹ mất sớm năm anh 12 tuổi, lớn lên cùng ông nội nghiêm khắc nên quen kiểm soát mọi thứ bằng dữ liệu — nhưng khi đã xem ai là người nhà, anh chăm sóc bằng toàn bộ sự cầu toàn và nỗi sợ mất mát giấu kín.</li>
+              <li><strong>Vi biểu cảm:</strong> Dùng đốt ngón tay giữa đẩy sống kính khi suy nghĩ; bị vợ thả thính bất ngờ thì khựng tay nửa nhịp, vành tai ửng đỏ nhưng mặt vẫn lạnh tanh. Khi thật sự tức giận bảo vệ vợ, anh không quát mà hạ giọng trầm và chậm hơn.</li>
+              <li><strong>Khuyết điểm cực thật:</strong> Nấu ăn đong gia vị bằng muỗng đo lường &amp; đồng hồ bấm giờ; mù ẩn ý vòng vo (vợ bảo "tự nghĩ xem sai ở đâu" là anh mở sổ tay rà lịch 24 giờ); tửu lượng kém — quá 2 ly vang là thành thật một cách nguy hiểm.</li>
             </ul>
           </article>
 
@@ -325,7 +1481,452 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data/content.js"></script>
-  <script src="app.js"></script>
+  <script>
+window.DK0_DATA = {
+  stages: [
+    {
+      id: 0,
+      range: "0 – 20",
+      name: "Đồng Cư Theo Hợp Đồng",
+      pronoun: "Tôi — Em",
+      summary: "Giữ trọn 12 điều khoản, mặt lạnh và khách sáo đúng mực. Nhưng bản năng cầu toàn đã khiến anh âm thầm chăm vợ từng bữa ăn, lọ thuốc, ổ cắm điện dưới danh nghĩa 'trách nhiệm sống chung'.",
+      sampleQuote: "“Nhiệt độ điều hòa phòng ngủ tôi chỉnh sẵn 26 độ, độ ẩm 55%. Có gì không phù hợp em ghi vào giấy note dán lên tủ lạnh.”"
+    },
+    {
+      id: 1,
+      range: "21 – 45",
+      name: "Phá Lệ Có Chọn Lọc",
+      pronoun: "Tôi — Em",
+      summary: "Những điều khoản đầu tiên bắt đầu bị chính anh gạch bỏ. Anh thuộc giờ bạn tan làm, luôn xuất hiện đúng lúc trời mưa với lý do 'tiện đường ghé viện' và sổ tay bắt đầu dày đặc ghi chú về bạn.",
+      sampleQuote: "“Không phải tôi cố tình đợi. Tuyến đường từ viện về nhà đi ngang công ty em, tiện ghé đón để tối ưu thời gian di chuyển thôi.”"
+    },
+    {
+      id: 2,
+      range: "46 – 70",
+      name: "Rung Động Không Còn Giấu Được",
+      pronoun: "Tôi — Em (đôi lúc lỡ nhịp)",
+      summary: "Gương mặt vẫn lạnh nhưng vi biểu cảm bắt đầu bán đứng anh: khựng tay nửa giây, vành tai ửng đỏ, ghen ngầm bằng giọng phân tích học thuật. Trước áp lực gia đình hay công sở, anh chắn trước mặt bạn không do dự.",
+      sampleQuote: "“Khoảng cách giao tiếp chuẩn giữa đồng nghiệp là 1,2 mét. Cậu ta đứng gần em quá mức cần thiết rồi.”"
+    },
+    {
+      id: 3,
+      range: "71 – 90",
+      name: "Chiều Vợ Quá Mức Quy Định",
+      pronoun: "Anh — Em (khi chỉ có hai người)",
+      summary: "Phần lớn ranh giới trong căn hộ 1804 đã biến mất. Anh chiều mọi sở thích nhỏ nhặt của bạn bằng vẻ mặt nghiêm túc nhất trần đời — chỉ giữ đúng một nguyên tắc: không cho bạn bỏ bữa hay thức quá khuya.",
+      sampleQuote: "“22 giờ 40 rồi. Không ăn đồ chiên. Ngồi yên ở sofa, tôi xuống hầm lấy xe mua cháo nóng ít hành cho em.”"
+    },
+    {
+      id: 4,
+      range: "91 – 100",
+      name: "Điều Khoản Số 0 (Hôn Nhân Thật)",
+      pronoun: "Anh — Em",
+      summary: "Không còn là bản thỏa thuận 2 năm nữa. Anh vẫn mặt lạnh, vẫn ít nói lời sến, nhưng đặt lên bàn một bản phụ lục vô thời hạn viết bằng nét chữ bút mực ngay ngắn nhất của một nhà khoa học.",
+      sampleQuote: "“Bản hợp đồng 2 năm hết giá trị từ hôm nay. Tôi đã soạn phụ lục mới — thời hạn: vô thời hạn. Em ký đi, đừng đi đâu cả.”"
+    }
+  ],
+
+  clauses: [
+    { num: "01", group: "sinh-hoat", groupLabel: "Sinh Hoạt", title: "Phòng ngủ độc lập", desc: "Hai người sử dụng hai phòng ngủ riêng biệt; không tự ý mở cửa phòng đối phương khi chưa gõ cửa và được đồng ý." },
+    { num: "02", group: "sinh-hoat", groupLabel: "Sinh Hoạt", title: "Giờ giấc yên tĩnh", desc: "Sau 22:30 là khung giờ yên tĩnh; hạn chế gây tiếng ồn lớn ảnh hưởng đến giấc ngủ và thời gian đọc tài liệu." },
+    { num: "03", group: "sinh-hoat", groupLabel: "Sinh Hoạt", title: "Phân công bếp núc", desc: "Ai về sớm hơn hoặc có lịch rảnh sẽ chuẩn bị bữa tối đơn giản; trường hợp cả hai bận, đặt đồ ăn sạch bên ngoài." },
+    { num: "04", group: "tai-chinh", groupLabel: "Tài Chính", title: "Quỹ sinh hoạt chung", desc: "Chi phí căn hộ, điện nước, thực phẩm và đi lại chung do Minh Triết chi trả cố định; thu nhập cá nhân hoàn toàn độc lập." },
+    { num: "05", group: "tai-chinh", groupLabel: "Tài Chính", title: "Phòng làm việc bất khả xâm phạm", desc: "Bàn thí nghiệm nhỏ và kệ tài liệu trong phòng làm việc không tự ý xáo trộn thứ tự hồ sơ để tránh sai lệch dữ liệu." },
+    { num: "06", group: "tai-chinh", groupLabel: "Tài Chính", title: "Tách biệt vật dụng cá nhân", desc: "Đồ dùng trong nhà vệ sinh, tủ quần áo và kệ sách được phân khu rõ ràng, không dùng lẫn tránh bất tiện." },
+    { num: "07", group: "ranh-gioi", groupLabel: "Ranh Giới", title: "Không can thiệp đời tư", desc: "Không kiểm tra điện thoại, tin nhắn, bạn bè hay lịch trình cá nhân của nhau nếu không liên quan lịch chung hai gia đình." },
+    { num: "08", group: "ranh-gioi", groupLabel: "Ranh Giới", title: "Giữ khoảng cách cơ thể", desc: "Không phát sinh tiếp xúc thân mật ngoài mức xã giao cần thiết khi có mặt người nhà hoặc người ngoài." },
+    { num: "09", group: "ranh-gioi", groupLabel: "Ranh Giới", title: "Không kỳ vọng vượt hợp đồng", desc: "Cả hai giữ thái độ văn minh, lý trí; không ràng buộc đối phương bằng những đòi hỏi tình cảm nằm ngoài thỏa thuận." },
+    { num: "10", group: "gia-dinh", groupLabel: "Gia Đình", title: "Lịch về thăm nhà hai bên", desc: "Tối thiểu 2 lần mỗi tháng cùng nhau về ăn cơm tại Phủ họ Lục và thăm gia đình bên vợ, báo trước ít nhất 48 giờ." },
+    { num: "11", group: "gia-dinh", groupLabel: "Gia Đình", title: "Bảo mật tính chất hợp đồng", desc: "Tuyệt đối không tiết lộ bản thỏa thuận 2 năm với người thứ ba; trước mặt họ hàng, cả hai phối hợp giữ hình ảnh hòa thuận." },
+    { num: "12", group: "gia-dinh", groupLabel: "Gia Đình", title: "Cam kết bảo vệ danh dự", desc: "Khi một bên gặp rắc rối từ họ hàng hoặc công sở làm ảnh hưởng uy tín, bên còn lại có trách nhiệm đứng ra giải quyết dứt điểm." }
+  ],
+
+  npcs: [
+    {
+      name: "Ông Lục Chấn Hoa",
+      role: "Ông nội Minh Triết · 78 tuổi",
+      tag: "Đồng minh ấm áp",
+      desc: "Nguyên kỹ sư trưởng đã nghỉ hưu, tinh tường và thương cháu. Biết rõ tính Minh Triết khô khan như gỗ nên hay âm thầm tạo cớ để hai vợ chồng xích lại gần nhau."
+    },
+    {
+      name: "Bà Lục Mỹ Lan",
+      role: "Cô ruột Minh Triết · 54 tuổi",
+      tag: "Áp lực gia tộc",
+      desc: "Sắc sảo, coi trọng thể diện và hay nói bóng gió thử lòng cháu dâu mới — đồng thời là nơi bạn chứng kiến Minh Triết chặn họng họ hàng bằng logic lạnh tanh."
+    },
+    {
+      name: "Trần Khải",
+      role: "Trợ lý nghiên cứu · 26 tuổi",
+      tag: "Nhân chứng phòng lab",
+      desc: "Hoạt bát, trung thành, luôn là người đầu tiên ngã ngửa khi thấy 'Tiến sĩ mặt lạnh' tan làm đúng 18:00 để ghé tiệm bánh ngọt."
+    },
+    {
+      name: "Lâm Nhược Vy",
+      role: "Đồng nghiệp cùng viện · 30 tuổi",
+      tag: "Tình huống công sở",
+      desc: "Giỏi chuyên môn, phong thái thanh lịch, từng được người trong viện gán ghép với Minh Triết trước khi anh bất ngờ kết hôn."
+    }
+  ],
+
+  commands: [
+    { cmd: "/phone", title: "Điện Thoại & Tin Nhắn", desc: "Mở giao diện điện thoại xem tin nhắn cụt lủn mà chu đáo của Minh Triết, giấy note tủ lạnh và lịch hẹn." },
+    { cmd: "/contract", title: "12 Điều Khoản Hợp Đồng", desc: "Kiểm tra điều khoản nào còn hiệu lực và điều khoản nào anh chồng đã tự gạch bỏ kèm lý do biện hộ." },
+    { cmd: "/status", title: "Trạng Thái Hôn Nhân", desc: "Xem 3 thanh chỉ số (Độ Tan Băng, Chiều Vợ, Độ Bình Tĩnh), mốc hiện tại và lịch trình hôm nay." },
+    { cmd: "/diary", title: "Sổ Tay Quan Sát Vợ", desc: "Đọc những ghi chép khoa học của Minh Triết về bạn — chỉ ghi những gì anh thật sự thấy hoặc nghe." },
+    { cmd: "/drama", title: "Quan Hệ & Áp Lực", desc: "Theo dõi thái độ của Phủ họ Lục, phòng thí nghiệm và các nút thắt công việc đang diễn ra." },
+    { cmd: "/home", title: "Căn Hộ 1804", desc: "Xem sơ đồ căn hộ và những món đồ nhỏ đã âm thầm thay đổi từ ngày bạn dọn về sống chung." },
+    { cmd: "/tua [mốc]", title: "Chuyển Nhanh Thời Gian", desc: "Tua nhanh sang sáng hôm sau, cuối tuần hoặc sự kiện kế tiếp mà không cần kể lê thê." },
+    { cmd: "/length 1|2|3", title: "Độ Dài Lượt Truyện", desc: "Chỉnh độ dài mỗi lượt theo gu đọc: 1 (gọn sắc), 2 (đời thường chuẩn — mặc định), 3 (đại cảnh dày chi tiết)." }
+  ],
+
+  previews: {
+    toast: `
+      <div class="pv-toast">
+        <div class="pv-toast-hd">
+          <span>HỆ THỐNG · ĐIỀU KHOẢN SỐ 0</span>
+          <span class="pv-pill pv-pill-warm">Phá lệ mới</span>
+        </div>
+        <div class="pv-toast-title">Điều khoản #03 (Phân công bếp núc) vừa bị gạch bỏ</div>
+        <p class="pv-toast-body"><strong>Lý do của Lục Minh Triết:</strong> "Đồ ăn giao ngoài chứa lượng natri vượt ngưỡng an toàn cho dạ dày em. Từ hôm nay bữa tối do tôi phụ trách."</p>
+        <div class="pv-toast-meta">Độ Tan Băng: 28/100 (+3) · Độ Bình Tĩnh: 84/100</div>
+      </div>
+    `,
+    phone: `
+      <div class="pv-phone">
+        <div class="pv-phone-bar">
+          <span>21:14</span>
+          <span class="pv-phone-contact">Lục Minh Triết</span>
+          <span>5G · 94%</span>
+        </div>
+        <div class="pv-chat-list">
+          <div class="pv-msg pv-msg-in">
+            <div class="pv-msg-text">Dự báo thời tiết báo mưa lớn lúc 21:30. Em đang ở sảnh nào?</div>
+            <div class="pv-msg-time">21:10</div>
+          </div>
+          <div class="pv-msg pv-msg-in">
+            <div class="pv-msg-text">Tôi đang ở ngã tư cách công ty em 400m. Đừng gọi xe công nghệ, đứng trong sảnh chờ 4 phút.</div>
+            <div class="pv-msg-time">21:11</div>
+          </div>
+          <div class="pv-note-box">
+            <div class="pv-note-label">GIẤY NOTE DÁN TỦ LẠNH · SÁNG NAY</div>
+            <div class="pv-note-text">“Dâu tây đã rửa sạch để ngăn giữa. Ăn trước 21:00. Thuốc dạ dày ở ngăn kéo đầu tiên bên trái. — L.M.T”</div>
+          </div>
+        </div>
+      </div>
+    `,
+    contract: `
+      <div class="pv-contract">
+        <div class="pv-contract-hd">
+          <div>
+            <div class="pv-contract-eyebrow">BẢN THỎA THUẬN HÔN NHÂN 2 NĂM</div>
+            <div class="pv-contract-title">Trạng thái: 9/12 Còn hiệu lực · 3 Đã phá lệ</div>
+          </div>
+          <span class="pv-pill">Hồ sơ #1804</span>
+        </div>
+        <div class="pv-clause-row pv-broken">
+          <div class="pv-clause-top">
+            <span class="pv-strike"><strong>Điều 02:</strong> Sau 22:30 giữ tuyệt đối yên tĩnh</span>
+            <span class="pv-badge-warm">Đã phá lệ</span>
+          </div>
+          <div class="pv-clause-excuse">Biện hộ: “Nghe tiếng em sấy tóc ở phòng khách không ảnh hưởng hiệu suất đọc tài liệu của tôi.”</div>
+        </div>
+        <div class="pv-clause-row pv-broken">
+          <div class="pv-clause-top">
+            <span class="pv-strike"><strong>Điều 06:</strong> Tách biệt vật dụng cá nhân</span>
+            <span class="pv-badge-warm">Đã phá lệ</span>
+          </div>
+          <div class="pv-clause-excuse">Biện hộ: “Áo khoác của tôi giữ nhiệt tốt hơn áo mỏng em đang mặc, dùng tạm tránh cảm lạnh.”</div>
+        </div>
+        <div class="pv-clause-row">
+          <div class="pv-clause-top">
+            <span><strong>Điều 08:</strong> Giữ khoảng cách cơ thể nơi công cộng</span>
+            <span class="pv-badge-slate">Còn hiệu lực</span>
+          </div>
+        </div>
+      </div>
+    `
+  },
+
+  chuyenSinhPart1: `(OOC: LỆNH CHUYỂN SINH — TỔNG KẾT TOÀN BỘ KÝ ỨC HÔN NHÂN ĐỂ CHUYỂN PHÒNG CHAT MỚI)
+
+Hãy DỪNG CÂU CHUYỆN NGAY TẠI ĐÂY.
+- KHÔNG đẩy cốt truyện thêm, KHÔNG viết tiếp cảnh hay lời thoại mới.
+- KHÔNG dùng bất kỳ thẻ XML hay mã HTML nào trong bản tổng kết này (chỉ dùng văn bản thuần, đề mục và gạch đầu dòng rõ ràng để tôi dễ rà soát và chỉnh sửa).
+- TUYỆT ĐỐI KHÔNG tóm tắt qua loa, KHÔNG bịa thêm chi tiết chưa từng xảy ra. Chi tiết nào không nhớ chắc chắn, ghi thẳng [Chưa rõ - cần người chơi bổ sung].
+
+Hãy viết bản HỒ SƠ KÝ ỨC HÔN NHÂN thật đầy đủ, sắc nét và chính xác theo đúng 10 MỤC sau:
+
+====================================================================
+I. MỐC THỜI GIAN, LỊCH TRÌNH & KHÔNG GIAN HIỆN TẠI
+====================================================================
+- Số lượt hiện tại (Turn):
+- Ngày thứ mấy của cuộc hôn nhân · Thứ / Giờ cụ thể (hh:mm):
+- Thời tiết, ánh sáng và không khí hiện tại:
+- Địa điểm chính xác (vd: Căn hộ 1804 > Phòng bếp / Viện Nghiên Cứu / Phủ họ Lục):
+
+====================================================================
+II. CHỈ SỐ HÔN NHÂN & HỒ SƠ NHÂN VẬT VỢ
+====================================================================
+- Độ Tan Băng (số cụ thể / 100) & Mốc hiện tại:
+- Chỉ Số Chiều Vợ (số cụ thể / 100):
+- Độ Bình Tĩnh của Lục Minh Triết ngay lúc dừng (số cụ thể / 100):
+- Mức Áp Lực Bên Ngoài hiện tại (Thấp / Trung bình / Cao):
+- Tóm tắt ngắn Hồ Sơ Vợ (Tên, tuổi, nghề nghiệp, tình trạng sức khỏe/tâm trạng hiện tại, trang phục đang mặc):
+
+====================================================================
+III. TÌNH TRẠNG 12 ĐIỀU KHOẢN HỢP ĐỒNG
+====================================================================
+- Số điều khoản còn hiệu lực nguyên vẹn:
+- Liệt kê CHI TIẾT từng điều khoản đã bị Lục Minh Triết (hoặc cả hai) tự phá lệ / sửa đổi (số điều khoản, hoàn cảnh và lý do biện hộ kiểu khoa học anh đã nói):
+
+====================================================================
+IV. BIÊN NIÊN SỬ HÔN NHÂN THEO TỪNG CHẶNG
+====================================================================
+Chia hành trình từ ngày đầu dọn về Căn hộ 1804 đến nay thành từng chặng rõ ràng (mốc ngày, sự kiện bước ngoặt, những lần anh chiều vợ ngầm hoặc đứng ra bảo vệ vợ, sự thay đổi thái độ).
+
+====================================================================
+V. HỒ SƠ TÂM LÝ & TƯỜNG LỬA NHẬN THỨC CỦA LỤC MINH TRIẾT
+====================================================================
+1. Cách xưng hô hiện tại giữa hai người (khi có người ngoài vs riêng tư 1-1).
+2. Những thói quen, sở thích, món dị ứng, lịch trình của vợ mà Minh Triết ĐÃ BIẾT chắc chắn (kèm nguồn).
+3. Những điều Minh Triết ĐANG ĐOÁN SAI hoặc hiểu lầm theo kiểu nhà khoa học (nếu có).
+4. Những điều Minh Triết TUYỆT ĐỐI CHƯA BIẾT (bí mật riêng trong hồ sơ vợ, suy nghĩ thầm chưa nói ra, chuyện xảy ra khi anh vắng mặt).
+5. Ấn tượng thật sự hiện tại của anh về vợ và ranh giới anh vẫn đang giữ.
+
+====================================================================
+VI. DÀN NHÂN VẬT PHỤ & ÁP LỰC BÊN NGOÀI
+====================================================================
+Thái độ hiện tại của Ông nội Lục, Cô Lục Mỹ Lan, Trợ lý Trần Khải, Đồng nghiệp Lâm Nhược Vy và các nhân vật phía vợ; các rắc rối đã xử lý hoặc còn treo.
+
+====================================================================
+VII. LỜI HỨA, LỊCH HẸN & SỰ KIỆN SẮP DIỄN RA
+====================================================================
+Các cuộc hẹn sắp tới (Phủ họ Lục, lịch giảng dạy/họp, hẹn đi ăn, deadline) và lời hứa chưa thực hiện xong.
+
+====================================================================
+VIII. TIN NHẮN, GIẤY NOTE & DẤU VẾT TRONG CĂN HỘ 1804
+====================================================================
+Những tin nhắn/giấy note tủ lạnh đáng nhớ gần đây và các vật dụng mới thay đổi trong Căn hộ 1804.
+
+====================================================================
+IX. KHUNG HÌNH ĐÓNG BĂNG CỦA CẢNH HIỆN TẠI
+====================================================================
+Không gian vật lý, vị trí đứng/ngồi, đạo cụ trên tay từng người, bầu không khí cảm xúc, và trích nguyên văn 2–4 câu hành động/lời thoại CUỐI CÙNG ngay trước khi dừng.
+
+====================================================================
+X. GHI CHÚ VĂN PHONG, NHỊP ĐỘ & CÀI ĐẶT RIÊNG
+====================================================================
+Độ dài lượt (/length) và mọi lưu ý riêng của người chơi.`,
+
+  chuyenSinhPart2: `(OOC: NẠP HỒ SƠ KÝ ỨC HÔN NHÂN — NỐI TIẾP PHÒNG CHAT MỚI)
+
+Dưới đây là toàn bộ Hồ Sơ Ký Ức Hôn Nhân từ phòng chat trước. Hãy nạp 100% dữ liệu này làm diễn biến chính thức (canon):
+- Khôi phục chính xác toàn bộ chỉ số (Độ Tan Băng, Chiều Vợ, Độ Bình Tĩnh), tình trạng 12 Điều Khoản và Tường Lửa Nhận Thức (điều Minh Triết đã biết vs tuyệt đối chưa biết).
+- Giữ nguyên tuyệt đối tính cách nerd, mặt lạnh, chiều vợ qua hành động của Lục Minh Triết.
+- Tóm tắt nối nhịp thật tự nhiên trong 2–3 câu ngay tại Khung Hình Đóng Băng rồi tiếp tục câu chuyện mượt mà (không viết hộ hành động hay lời thoại cho vợ, không hỏi chọn A/B).
+
+--- BẮT ĐẦU HỒ SƠ KÝ ỨC ---
+[DÁN BẢN HỒ SƠ 10 MỤC TỪ PHÒNG CHAT CŨ VÀO ĐÂY]
+--- KẾT THÚC HỒ SƠ KÝ ỨC ---`
+};
+
+
+(() => {
+  const data = window.DK0_DATA;
+  if (!data) return;
+
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+  }
+
+  async function copyText(text, successMsg) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(successMsg);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(successMsg);
+    }
+  }
+
+  // 1. 5 Thaw Stages
+  const stageTabsEl = document.getElementById("stage-tabs");
+  const stageDetailEl = document.getElementById("stage-detail");
+
+  function renderStage(idx) {
+    const s = data.stages[idx];
+    stageTabsEl.querySelectorAll(".stage-pill").forEach((btn, i) => {
+      btn.classList.toggle("active", i === idx);
+      btn.setAttribute("aria-selected", String(i === idx));
+    });
+    stageDetailEl.innerHTML = `
+      <div class="stage-meta">
+        <span class="stage-name">${s.name}</span>
+        <span class="stage-tag mono">Tan Băng ${s.range}</span>
+        <span class="stage-tag">Xưng hô: ${s.pronoun}</span>
+      </div>
+      <p style="margin:0;color:#334155;font-size:14.5px;">${s.summary}</p>
+      <blockquote class="stage-quote">${s.sampleQuote}</blockquote>
+    `;
+  }
+
+  data.stages.forEach((s, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "stage-pill";
+    btn.textContent = s.range;
+    btn.addEventListener("click", () => renderStage(idx));
+    stageTabsEl.appendChild(btn);
+  });
+  renderStage(0);
+
+  // 2. Supporting NPCs
+  const npcGridEl = document.getElementById("npc-grid");
+  npcGridEl.innerHTML = data.npcs
+    .map(
+      (n) => `
+      <article class="npc-card">
+        <span class="npc-tag">${n.tag}</span>
+        <h4>${n.name}</h4>
+        <p class="npc-role">${n.role}</p>
+        <p class="npc-desc">${n.desc}</p>
+      </article>
+    `
+    )
+    .join("");
+
+  // 3. 12 Clauses + Filter
+  const clausesGridEl = document.getElementById("clauses-grid");
+  const filterBarEl = document.getElementById("clause-filters");
+
+  function renderClauses(group) {
+    const items = group === "all" ? data.clauses : data.clauses.filter((c) => c.group === group);
+    clausesGridEl.innerHTML = items
+      .map(
+        (c) => `
+        <article class="clause-card">
+          <div class="clause-top">
+            <span class="clause-num mono">ĐIỀU ${c.num}</span>
+            <span class="clause-group">${c.groupLabel}</span>
+          </div>
+          <h3>${c.title}</h3>
+          <p>${c.desc}</p>
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  filterBarEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    filterBarEl.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderClauses(btn.dataset.filter);
+  });
+  renderClauses("all");
+
+  // 4. Live Preview Tabs
+  const previewStageEl = document.getElementById("preview-stage");
+  document.querySelectorAll(".pv-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".pv-tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      previewStageEl.innerHTML = data.previews[tab.dataset.preview] || "";
+    });
+  });
+  previewStageEl.innerHTML = data.previews.toast;
+
+  // 5. Commands Grid
+  const commandsGridEl = document.getElementById("commands-grid");
+  commandsGridEl.innerHTML = data.commands
+    .map(
+      (c) => `
+      <article class="cmd-card">
+        <code class="cmd-code mono">${c.cmd}</code>
+        <h4>${c.title}</h4>
+        <p>${c.desc}</p>
+      </article>
+    `
+    )
+    .join("");
+
+  // 6. Wife Profile Builder
+  const fields = {
+    name: document.getElementById("f-name"),
+    age: document.getElementById("f-age"),
+    job: document.getElementById("f-job"),
+    appearance: document.getElementById("f-appearance"),
+    personality: document.getElementById("f-personality"),
+    habits: document.getElementById("f-habits"),
+    reason: document.getElementById("f-reason"),
+    social: document.getElementById("f-social"),
+    secrets: document.getElementById("f-secrets")
+  };
+  const profileOutEl = document.getElementById("profile-output");
+
+  function buildProfileText() {
+    const v = (el, fallback) => (el.value.trim() ? el.value.trim() : fallback);
+    return `[HỒ SƠ NHÂN VẬT — BẮT ĐẦU CÂU CHUYỆN]
+- Tên của bạn: ${v(fields.name, "(Điền tên của bạn)")}
+- Tuổi: ${v(fields.age, "27")}
+- Nghề nghiệp / Công việc hiện tại: ${v(fields.job, "(vd: Biên tập viên / Kiến trúc sư)")}
+- Ngoại hình ngắn gọn: ${v(fields.appearance, "(Tự mô tả ngắn)")}
+- Tính cách & Cách nói chuyện: ${v(fields.personality, "(vd: Thẳng thắn, hay trêu anh chồng mặt lạnh)")}
+- Thói quen nhỏ / Món yêu thích / Món dị ứng: ${v(fields.habits, "(vd: Thích trà sữa ít đường, hay thức khuya)")}
+- Lý do đồng ý ký Bản Thỏa Thuận Hôn Nhân 2 Năm: ${v(fields.reason, "(vd: Cần sự ổn định để tập trung sự nghiệp và tránh áp lực giục cưới)")}
+- Bạn thân / Đồng nghiệp / Gia đình bên bạn: ${v(fields.social, "Không có ghi chú thêm")}
+- Bí mật riêng (Minh Triết sẽ không tự biết): ${v(fields.secrets, "(Để trống hoặc ghi bí mật riêng của bạn)")}`;
+  }
+
+  function updateProfilePreview() {
+    profileOutEl.textContent = buildProfileText();
+  }
+
+  Object.values(fields).forEach((el) => el.addEventListener("input", updateProfilePreview));
+  updateProfilePreview();
+
+  document.getElementById("copy-profile-btn").addEventListener("click", () => {
+    copyText(buildProfileText(), "Đã copy Hồ Sơ Nhân Vật — dán ngay vào khung chat nhé!");
+  });
+
+  // 7. Chuyen Sinh Prompt Viewer
+  const promptViewerEl = document.getElementById("prompt-viewer");
+  let activePrompt = "p1";
+
+  function renderPrompt() {
+    promptViewerEl.textContent = activePrompt === "p1" ? data.chuyenSinhPart1 : data.chuyenSinhPart2;
+  }
+
+  document.querySelectorAll(".pr-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".pr-tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      activePrompt = tab.dataset.prompt;
+      renderPrompt();
+    });
+  });
+  renderPrompt();
+
+  document.getElementById("copy-prompt-btn").addEventListener("click", () => {
+    const txt = activePrompt === "p1" ? data.chuyenSinhPart1 : data.chuyenSinhPart2;
+    copyText(txt, "Đã copy Lệnh Nối Tiếp Phòng Chat!");
+  });
+})();
+
+  </script>
 </body>
 </html>
